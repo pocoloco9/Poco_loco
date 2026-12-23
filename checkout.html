@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — POCO LOCO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink antialiased">
+
+  <div id="pl-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="mb-10 flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-borderwarm">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-terracotta font-semibold mb-1">Secure Demo Checkout</p>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.04em]">Complete your order</h1>
+      </div>
+      <a href="shop.html" class="text-xs uppercase tracking-[0.16em] font-semibold underline underline-offset-4 hover:text-terracotta">← Continue Shopping</a>
+    </div>
+
+    <!-- Empty Bag View -->
+    <div id="checkout-empty" class="hidden py-24 text-center bg-bone/50 border border-borderwarm">
+      <h2 class="font-display font-bold text-2xl mb-2">Your bag is currently empty</h2>
+      <p class="text-sm text-muted max-w-sm mx-auto mb-6">Add a piece from Drop 04 · Solaris Club to test our full cart, promo code, and receipt flow.</p>
+      <a href="shop.html" class="inline-block bg-ink text-alabaster hover:bg-terracotta transition-colors px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold">Explore Catalog</a>
+    </div>
+
+    <!-- Active Checkout Form -->
+    <div id="checkout-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+      <form id="checkout-form" class="lg:col-span-7 space-y-8">
+        <!-- Contact -->
+        <fieldset class="space-y-4">
+          <legend class="font-display font-bold text-xl flex items-center gap-2.5">
+            <span class="w-6 h-6 bg-ink text-alabaster text-xs flex items-center justify-center">1</span>
+            Contact Information
+          </legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input name="email" type="email" required placeholder="Email address *" class="bg-bone/40 border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+            <input name="phone" type="tel" required placeholder="Phone number *" class="bg-bone/40 border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+          </div>
+        </fieldset>
+
+        <!-- Shipping Address -->
+        <fieldset class="space-y-4 pt-6 border-t border-borderwarm">
+          <legend class="font-display font-bold text-xl flex items-center gap-2.5">
+            <span class="w-6 h-6 bg-ink text-alabaster text-xs flex items-center justify-center">2</span>
+            Shipping Address
+          </legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input name="firstName" required placeholder="First name *" class="bg-bone/40 border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+            <input name="lastName" required placeholder="Last name *" class="bg-bone/40 border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+          </div>
+          <input name="address" required placeholder="Street address & apartment *" class="w-full bg-bone/40 border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <input name="city" required placeholder="City *" class="bg-bone/40 border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+            <input name="postal" required placeholder="Postal code *" class="bg-bone/40 border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+            <select name="country" class="bg-bone/40 border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink">
+              <option>United States</option>
+              <option>Spain</option>
+              <option>India</option>
+              <option>United Kingdom</option>
+              <option>Japan</option>
+              <option>Canada</option>
+              <option>Australia</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <!-- Shipping Method -->
+        <fieldset class="space-y-3 pt-6 border-t border-borderwarm">
+          <legend class="font-display font-bold text-xl flex items-center gap-2.5 mb-2">
+            <span class="w-6 h-6 bg-ink text-alabaster text-xs flex items-center justify-center">3</span>
+            Delivery Method
+          </legend>
+          <label class="flex items-center justify-between p-4 border border-borderwarm bg-bone/30 cursor-pointer hover:border-ink transition-colors">
+            <span class="flex items-center gap-3 text-sm">
+              <input type="radio" name="shipping" value="standard" checked class="accent-ink" />
+              <span><strong>Standard Tracked</strong> <span class="text-muted block text-xs">5–7 business days · Free over $120</span></span>
+            </span>
+            <span id="ship-standard-price" class="text-sm font-semibold">$12</span>
+          </label>
+          <label class="flex items-center justify-between p-4 border border-borderwarm bg-bone/30 cursor-pointer hover:border-ink transition-colors">
+            <span class="flex items-center gap-3 text-sm">
+              <input type="radio" name="shipping" value="express" class="accent-ink" />
+              <span><strong>Express Air Courier</strong> <span class="text-muted block text-xs">2–4 business days</span></span>
+            </span>
+            <span class="text-sm font-semibold">$18</span>
+          </label>
+          <label class="flex items-center justify-between p-4 border border-borderwarm bg-bone/30 cursor-pointer hover:border-ink transition-colors">
+            <span class="flex items-center gap-3 text-sm">
+              <input type="radio" name="shipping" value="studio" class="accent-ink" />
+              <span><strong>Flagship Studio Pickup</strong> <span class="text-muted block text-xs">Madrid / Mumbai / Tokyo · Ready in 24h</span></span>
+            </span>
+            <span class="text-sm font-semibold text-olive">Free</span>
+          </label>
+        </fieldset>
+
+        <!-- Payment Method (Demo) -->
+        <fieldset class="space-y-4 pt-6 border-t border-borderwarm">
+          <legend class="font-display font-bold text-xl flex items-center gap-2.5">
+            <span class="w-6 h-6 bg-ink text-alabaster text-xs flex items-center justify-center">4</span>
+            Payment Method
+          </legend>
+          <p class="text-xs bg-bone border border-borderwarm px-3.5 py-2 text-muted">
+            Demo storefront: no real payment is processed or charged. Enter placeholder details to generate your order receipt.
+          </p>
+          <div class="grid grid-cols-3 gap-2.5">
+            <label class="border border-ink bg-ink text-alabaster p-3 text-center text-xs uppercase tracking-[0.12em] font-semibold cursor-pointer pay-tab" data-pay="card">
+              <input type="radio" name="payment" value="Card" checked class="sr-only" /> Card
+            </label>
+            <label class="border border-borderwarm bg-alabaster p-3 text-center text-xs uppercase tracking-[0.12em] font-semibold cursor-pointer pay-tab" data-pay="upi">
+              <input type="radio" name="payment" value="UPI / Wallet" class="sr-only" /> UPI / Wallet
+            </label>
+            <label class="border border-borderwarm bg-alabaster p-3 text-center text-xs uppercase tracking-[0.12em] font-semibold cursor-pointer pay-tab" data-pay="cod">
+              <input type="radio" name="payment" value="Cash on Delivery" class="sr-only" /> COD
+            </label>
+          </div>
+          <div id="pay-card-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input placeholder="Card number (demo: 4242 •••• 4242)" class="sm:col-span-2 bg-bone/40 border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+            <input placeholder="MM / YY" class="bg-bone/40 border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+            <input placeholder="CVC" class="bg-bone/40 border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+          </div>
+        </fieldset>
+
+        <button type="submit" id="place-order-btn" class="w-full bg-terracotta hover:bg-terracotta-dark text-alabaster py-4 text-xs uppercase tracking-[0.22em] font-semibold transition-colors">
+          Place Order
+        </button>
+      </form>
+
+      <!-- Sticky Order Summary -->
+      <aside class="lg:col-span-5">
+        <div class="bg-bone/60 border border-borderwarm p-6 sm:p-8 lg:sticky lg:top-24 space-y-6">
+          <h2 class="font-display font-bold text-xl">Order Summary</h2>
+          <div id="summary-items" class="space-y-4 max-h-[340px] overflow-y-auto pr-1"></div>
+
+          <!-- Promo Code -->
+          <div class="pt-4 border-t border-borderwarm">
+            <div class="flex gap-2">
+              <input id="promo-input" type="text" placeholder="Promo code (LOCO10)" class="flex-1 bg-alabaster border border-borderwarm px-3.5 py-2.5 text-xs uppercase tracking-[0.12em] focus:outline-none focus:border-ink" />
+              <button type="button" id="apply-promo-btn" class="bg-ink text-alabaster px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold hover:bg-terracotta transition-colors">Apply</button>
+            </div>
+            <p id="promo-msg" class="text-[11px] mt-2 text-muted"></p>
+          </div>
+
+          <div class="space-y-2.5 pt-4 border-t border-borderwarm text-sm">
+            <div class="flex justify-between">
+              <span class="text-muted">Subtotal</span>
+              <span id="sum-subtotal" class="font-medium">$0.00</span>
+            </div>
+            <div id="sum-discount-row" class="hidden flex justify-between text-olive">
+              <span id="sum-discount-label">Discount</span>
+              <span id="sum-discount">-$0.00</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-muted">Shipping</span>
+              <span id="sum-shipping" class="font-medium">$0.00</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-muted">Estimated Tax (5%)</span>
+              <span id="sum-tax" class="font-medium">$0.00</span>
+            </div>
+            <div class="flex justify-between pt-3 border-t border-ink text-base font-display font-bold">
+              <span>Total</span>
+              <span id="sum-total">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Confirmation Receipt View -->
+    <div id="checkout-receipt" class="hidden max-w-2xl mx-auto bg-bone/50 border border-borderwarm p-8 sm:p-12 space-y-6"></div>
+  </main>
+
+  <div id="pl-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const emptyEl = document.getElementById('checkout-empty');
+      const layoutEl = document.getElementById('checkout-layout');
+      const receiptEl = document.getElementById('checkout-receipt');
+
+      let appliedPromo = null; // 'LOCO10' | 'FREESHIP'
+
+      function getShippingMethod() {
+        return document.querySelector('input[name="shipping"]:checked')?.value || 'standard';
+      }
+
+      function computeTotals() {
+        const subtotal = window.PLStore.getCartSubtotal();
+        let discount = 0;
+        if (appliedPromo === 'LOCO10') discount = subtotal * 0.1;
+
+        const method = getShippingMethod();
+        let shipping = 12;
+        if (method === 'express') shipping = 18;
+        else if (method === 'studio' || appliedPromo === 'FREESHIP' || subtotal >= 120) shipping = 0;
+
+        const taxable = Math.max(0, subtotal - discount);
+        const tax = taxable * 0.05;
+        const total = taxable + shipping + tax;
+        return { subtotal, discount, shipping, tax, total };
+      }
+
+      function renderSummary() {
+        const cart = window.PLStore.getCart();
+        if (cart.length === 0 && receiptEl.classList.contains('hidden')) {
+          emptyEl.classList.remove('hidden');
+          layoutEl.classList.add('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+        layoutEl.classList.remove('hidden');
+
+        document.getElementById('summary-items').innerHTML = cart.map((item) => `
+          <div class="flex gap-3.5 pb-4 border-b border-borderwarm/70 last:border-b-0">
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-20 object-cover bg-bone shrink-0" />
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-medium line-clamp-1">${item.name}</p>
+              <p class="text-xs text-muted mt-0.5">${item.color} · Size ${item.size} · Qty ${item.qty}</p>
+              <p class="text-sm font-semibold mt-1.5">${window.PLStore.formatMoneyExact(item.price * item.qty)}</p>
+            </div>
+          </div>
+        `).join('');
+
+        const t = computeTotals();
+        document.getElementById('ship-standard-price').textContent = (t.subtotal >= 120 || appliedPromo === 'FREESHIP') ? 'Free' : '$12';
+        document.getElementById('sum-subtotal').textContent = window.PLStore.formatMoneyExact(t.subtotal);
+        document.getElementById('sum-shipping').textContent = t.shipping === 0 ? 'Free' : window.PLStore.formatMoneyExact(t.shipping);
+        document.getElementById('sum-tax').textContent = window.PLStore.formatMoneyExact(t.tax);
+        document.getElementById('sum-total').textContent = window.PLStore.formatMoneyExact(t.total);
+
+        const discRow = document.getElementById('sum-discount-row');
+        if (t.discount > 0) {
+          discRow.classList.remove('hidden');
+          document.getElementById('sum-discount-label').textContent = `Discount (${appliedPromo})`;
+          document.getElementById('sum-discount').textContent = '-' + window.PLStore.formatMoneyExact(t.discount);
+        } else {
+          discRow.classList.add('hidden');
+        }
+        document.getElementById('place-order-btn').textContent = `Place Order — ${window.PLStore.formatMoneyExact(t.total)}`;
+      }
+
+      document.querySelectorAll('input[name="shipping"]').forEach((r) => r.addEventListener('change', renderSummary));
+
+      document.querySelectorAll('.pay-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.pay-tab').forEach((t) => {
+            t.className = 'border border-borderwarm bg-alabaster p-3 text-center text-xs uppercase tracking-[0.12em] font-semibold cursor-pointer pay-tab';
+          });
+          tab.className = 'border border-ink bg-ink text-alabaster p-3 text-center text-xs uppercase tracking-[0.12em] font-semibold cursor-pointer pay-tab';
+          document.getElementById('pay-card-fields').classList.toggle('hidden', tab.getAttribute('data-pay') !== 'card');
+        });
+      });
+
+      document.getElementById('apply-promo-btn').addEventListener('click', () => {
+        const code = document.getElementById('promo-input').value.trim().toUpperCase();
+        const msg = document.getElementById('promo-msg');
+        if (code === 'LOCO10') {
+          appliedPromo = 'LOCO10';
+          msg.textContent = 'Applied LOCO10 — 10% discount unlocked.';
+          msg.className = 'text-[11px] mt-2 text-olive font-semibold';
+        } else if (code === 'FREESHIP') {
+          appliedPromo = 'FREESHIP';
+          msg.textContent = 'Applied FREESHIP — complimentary standard shipping.';
+          msg.className = 'text-[11px] mt-2 text-olive font-semibold';
+        } else {
+          appliedPromo = null;
+          msg.textContent = 'Code not recognized. Try LOCO10 or FREESHIP.';
+          msg.className = 'text-[11px] mt-2 text-terracotta';
+        }
+        renderSummary();
+      });
+
+      document.getElementById('checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const cart = window.PLStore.getCart();
+        if (cart.length === 0) return;
+
+        const totals = computeTotals();
+        const order = {
+          id: 'PL-' + Math.floor(10000 + Math.random() * 89999),
+          date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+          customer: `${fd.get('firstName')} ${fd.get('lastName')}`,
+          email: fd.get('email'),
+          address: `${fd.get('address')}, ${fd.get('city')} ${fd.get('postal')}, ${fd.get('country')}`,
+          payment: fd.get('payment'),
+          shippingMethod: fd.get('shipping'),
+          items: cart,
+          totals,
+        };
+
+        window.PLStore.createOrder(order);
+        window.PLStore.clearCart();
+
+        layoutEl.classList.add('hidden');
+        receiptEl.classList.remove('hidden');
+        receiptEl.innerHTML = `
+          <div class="flex items-center justify-between gap-4 border-b border-borderwarm pb-6">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.22em] text-olive font-semibold">Order Confirmed</p>
+              <h2 class="font-display font-extrabold text-3xl mt-1">${order.id}</h2>
+              <p class="text-xs text-muted mt-1">${order.date} · Sent to ${order.email}</p>
+            </div>
+            <span class="w-12 h-12 rounded-full bg-olive text-alabaster flex items-center justify-center text-xl">✓</span>
+          </div>
+
+          <p class="text-sm text-espresso leading-relaxed">
+            Thank you, <strong>${order.customer}</strong>. Your Drop 04 pieces are queued for dispatch to ${order.address}. Payment method: <strong>${order.payment}</strong>.
+          </p>
+
+          <div class="space-y-3 border-y border-borderwarm py-5">
+            ${order.items.map((i) => `
+              <div class="flex justify-between text-sm">
+                <span>${i.name} <span class="text-muted">(${i.size} × ${i.qty})</span></span>
+                <span class="font-medium">${window.PLStore.formatMoneyExact(i.price * i.qty)}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="flex justify-between font-display font-bold text-xl">
+            <span>Total Paid</span>
+            <span>${window.PLStore.formatMoneyExact(order.totals.total)}</span>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-4 no-print">
+            <a href="account.html#orders" class="bg-ink text-alabaster hover:bg-terracotta transition-colors px-6 py-3.5 text-xs uppercase tracking-[0.18em] font-semibold">View in Order History</a>
+            <button type="button" onclick="window.print()" class="border border-ink px-6 py-3.5 text-xs uppercase tracking-[0.18em] font-semibold hover:bg-ink hover:text-alabaster transition-colors">Print Receipt</button>
+            <a href="shop.html" class="border border-borderwarm px-6 py-3.5 text-xs uppercase tracking-[0.18em] font-semibold hover:border-ink transition-colors">Keep Shopping</a>
+          </div>
+        `;
+      });
+
+      window.addEventListener('pl:cart-updated', renderSummary);
+      renderSummary();
+    });
+  </script>
+</body>
+</html>

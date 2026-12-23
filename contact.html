@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Flagships — POCO LOCO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink antialiased">
+
+  <div id="pl-header"></div>
+
+  <main>
+    <!-- Header -->
+    <section class="bg-bone border-b border-borderwarm py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-terracotta font-semibold mb-2">Studio Desk</p>
+        <h1 class="font-display font-extrabold text-4xl sm:text-6xl tracking-[-0.04em]">Say hello.</h1>
+        <p class="text-base text-muted max-w-lg mt-4">Sizing questions, order adjustments, stockist requests, or coffee at our Malasaña space — our studio replies within one business day.</p>
+      </div>
+    </section>
+
+    <!-- Contact Form & Direct Channels -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <h2 class="text-xs uppercase tracking-[0.2em] text-muted font-semibold mb-3">Direct Lines</h2>
+            <div class="space-y-4 text-sm">
+              <div class="pb-4 border-b border-borderwarm">
+                <p class="text-muted text-xs uppercase tracking-[0.14em]">Orders & Sizing</p>
+                <a href="mailto:hello@pocoloco.studio" class="font-display font-bold text-lg hover:text-terracotta transition-colors">hello@pocoloco.studio</a>
+              </div>
+              <div class="pb-4 border-b border-borderwarm">
+                <p class="text-muted text-xs uppercase tracking-[0.14em]">Press & Collaborations</p>
+                <a href="mailto:press@pocoloco.studio" class="font-display font-bold text-lg hover:text-terracotta transition-colors">press@pocoloco.studio</a>
+              </div>
+              <div class="pb-4 border-b border-borderwarm">
+                <p class="text-muted text-xs uppercase tracking-[0.14em]">Wholesale & Stockists</p>
+                <a href="mailto:trade@pocoloco.studio" class="font-display font-bold text-lg hover:text-terracotta transition-colors">trade@pocoloco.studio</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-bone/70 border border-borderwarm p-6">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold mb-2">Studio Hours</p>
+            <p class="text-sm text-espresso leading-relaxed">Monday – Friday: 10:00 – 19:00 CET<br />Weekend replies queued for Monday morning.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="bg-bone/40 border border-borderwarm p-6 sm:p-10">
+            <h2 class="font-display font-bold text-2xl mb-6">Send us a message</h2>
+
+            <form id="contact-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="text-[11px] uppercase tracking-[0.16em] font-semibold">Full Name *</label>
+                  <input name="name" required placeholder="Maya Verma" class="w-full bg-alabaster border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-[11px] uppercase tracking-[0.16em] font-semibold">Email *</label>
+                  <input name="email" type="email" required placeholder="you@domain.com" class="w-full bg-alabaster border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="text-[11px] uppercase tracking-[0.16em] font-semibold">Topic</label>
+                  <select name="topic" class="w-full bg-alabaster border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink">
+                    <option>Sizing & Product Advice</option>
+                    <option>Order Status / Change</option>
+                    <option>Returns & Exchanges</option>
+                    <option>Press / Wholesale</option>
+                    <option>Just Saying Hi</option>
+                  </select>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-[11px] uppercase tracking-[0.16em] font-semibold">Order # (Optional)</label>
+                  <input name="order" placeholder="PL-40812" class="w-full bg-alabaster border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-[11px] uppercase tracking-[0.16em] font-semibold">Message *</label>
+                <textarea name="message" required rows="5" placeholder="Tell us how we can help..." class="w-full bg-alabaster border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink"></textarea>
+              </div>
+
+              <button type="submit" class="bg-ink text-alabaster hover:bg-terracotta transition-colors px-9 py-4 text-xs uppercase tracking-[0.2em] font-semibold">
+                Send Message →
+              </button>
+            </form>
+
+            <div id="contact-success" class="hidden mt-6 bg-olive/10 border border-olive/30 p-5 text-sm text-espresso">
+              <strong class="font-display text-base block mb-1">Message received.</strong>
+              Thanks for reaching out — a studio stylist will reply within 24 hours.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Stores -->
+    <section id="stores" class="bg-ink text-alabaster py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-terracotta font-semibold mb-2">Physical Spaces</p>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-[-0.03em] mb-12">Visit our studios</h2>
+
+        <div id="stores-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- Searchable FAQ -->
+    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="text-center mb-10">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-terracotta font-semibold mb-2">Help Center</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em]">Frequently asked questions</h2>
+        <div class="mt-6 max-w-md mx-auto">
+          <input id="faq-search" type="text" placeholder="Search shipping, sizing, returns, promo..." class="w-full bg-bone/60 border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+        </div>
+      </div>
+
+      <div id="faq-list" class="border-t border-borderwarm divide-y divide-borderwarm"></div>
+    </section>
+  </main>
+
+  <div id="pl-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Stores
+      document.getElementById('stores-grid').innerHTML = window.PL_STORES.map((s) => `
+        <article class="bg-white/5 border border-white/10 overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] overflow-hidden bg-espresso">
+            <img src="${s.image}" alt="POCO LOCO ${s.city}" class="w-full h-full object-cover object-center" />
+          </div>
+          <div class="p-6 space-y-2.5 flex-1">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-terracotta font-semibold">${s.tag}</p>
+            <h3 class="font-display font-bold text-2xl">${s.city}</h3>
+            <p class="text-sm text-alabaster/75">${s.address}</p>
+            <p class="text-xs text-alabaster/55 pt-2 border-t border-white/10">${s.hours}</p>
+            <p class="text-xs text-alabaster/70">${s.phone}</p>
+          </div>
+        </article>
+      `).join('');
+
+      // FAQ
+      const faqEl = document.getElementById('faq-list');
+      function renderFaqs(q = '') {
+        const term = q.trim().toLowerCase();
+        const filtered = window.PL_FAQS.filter((f) =>
+          !term || f.q.toLowerCase().includes(term) || f.a.toLowerCase().includes(term) || f.category.toLowerCase().includes(term)
+        );
+        if (filtered.length === 0) {
+          faqEl.innerHTML = `<p class="py-10 text-center text-sm text-muted">No matching questions found.</p>`;
+          return;
+        }
+        faqEl.innerHTML = filtered.map((f, idx) => `
+          <div class="accordion-item ${idx === 0 && !term ? 'is-open' : ''} py-5">
+            <button type="button" class="accordion-trigger w-full flex items-start justify-between gap-6 text-left">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold block mb-1">${f.category}</span>
+                <span class="font-display font-bold text-lg sm:text-xl">${f.q}</span>
+              </div>
+              <span class="accordion-icon text-2xl leading-none font-light shrink-0 mt-2">+</span>
+            </button>
+            <div class="accordion-content">
+              <p class="pt-3 text-sm text-muted leading-relaxed max-w-2xl">${f.a}</p>
+            </div>
+          </div>
+        `).join('');
+
+        faqEl.querySelectorAll('.accordion-trigger').forEach((tr) => {
+          tr.addEventListener('click', () => tr.closest('.accordion-item').classList.toggle('is-open'));
+        });
+      }
+      renderFaqs('');
+      document.getElementById('faq-search').addEventListener('input', (e) => renderFaqs(e.target.value));
+
+      // Form Submit
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        document.getElementById('contact-success').classList.remove('hidden');
+        window.PLStore.toast('Message sent to studio desk.');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop All — POCO LOCO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink antialiased">
+
+  <div id="pl-header"></div>
+
+  <main>
+    <!-- Page Header Banner -->
+    <section class="bg-bone border-b border-borderwarm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-terracotta font-semibold mb-2">Collection Directory</p>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <h1 id="shop-heading" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.04em]">
+            All pieces
+          </h1>
+          <p class="text-sm text-muted max-w-md">
+            Small-batch silhouettes engineered with heavyweight organic cotton, Portuguese canvas, and washed European flax linen.
+          </p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-8">
+          <button data-cat-tab="all" class="cat-tab shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold bg-ink text-alabaster transition-colors">All</button>
+          <button data-cat-tab="outerwear" class="cat-tab shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold bg-alabaster border border-borderwarm hover:border-ink transition-colors">Outerwear</button>
+          <button data-cat-tab="tops" class="cat-tab shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold bg-alabaster border border-borderwarm hover:border-ink transition-colors">Heavy Tees</button>
+          <button data-cat-tab="knitwear" class="cat-tab shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold bg-alabaster border border-borderwarm hover:border-ink transition-colors">Fleece & Knits</button>
+          <button data-cat-tab="bottoms" class="cat-tab shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold bg-alabaster border border-borderwarm hover:border-ink transition-colors">Trousers</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Workspace -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+
+        <!-- Desktop Filters Sidebar -->
+        <aside class="lg:col-span-3 space-y-8">
+          <div class="flex items-center justify-between lg:hidden">
+            <button id="toggle-mobile-filters" class="border border-ink px-4 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" stroke-linecap="round"/></svg>
+              Filters
+            </button>
+            <span id="mobile-count" class="text-xs text-muted uppercase tracking-[0.14em]"></span>
+          </div>
+
+          <div id="filters-panel" class="hidden lg:block space-y-8 border border-borderwarm bg-bone/35 p-5 lg:border-0 lg:bg-transparent lg:p-0">
+            <!-- Keyword -->
+            <div class="space-y-2.5">
+              <label for="filter-query" class="text-[11px] uppercase tracking-[0.2em] font-semibold text-ink block">Search</label>
+              <input id="filter-query" type="text" placeholder="Filter by keyword..." class="w-full bg-alabaster border border-borderwarm px-3.5 py-2.5 text-sm focus:outline-none focus:border-ink" />
+            </div>
+
+            <!-- Collection -->
+            <div class="space-y-2.5 border-t border-borderwarm pt-6">
+              <h3 class="text-[11px] uppercase tracking-[0.2em] font-semibold text-ink">Collection</h3>
+              <div class="space-y-2 text-sm">
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="radio" name="collection" value="all" checked class="accent-ink" />
+                  <span>All Collections</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="radio" name="collection" value="solaris" class="accent-ink" />
+                  <span>Drop 04 · Solaris Club</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="radio" name="collection" value="concrete-bloom" class="accent-ink" />
+                  <span>Drop 03 · Concrete Bloom</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="radio" name="collection" value="archive" class="accent-ink" />
+                  <span>Studio Archive</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Max Price -->
+            <div class="space-y-3 border-t border-borderwarm pt-6">
+              <div class="flex items-center justify-between">
+                <h3 class="text-[11px] uppercase tracking-[0.2em] font-semibold text-ink">Max Price</h3>
+                <span id="price-val" class="text-xs font-semibold text-terracotta">$250</span>
+              </div>
+              <input id="filter-price" type="range" min="60" max="250" step="5" value="250" class="pl-range" />
+              <div class="flex justify-between text-[11px] text-muted">
+                <span>$60</span><span>$250</span>
+              </div>
+            </div>
+
+            <!-- Size Chips -->
+            <div class="space-y-3 border-t border-borderwarm pt-6">
+              <h3 class="text-[11px] uppercase tracking-[0.2em] font-semibold text-ink">Size</h3>
+              <div class="grid grid-cols-5 gap-1.5">
+                <button type="button" data-size-filter="XS" class="size-chip py-2 text-xs font-semibold border border-borderwarm bg-alabaster hover:border-ink transition-colors">XS</button>
+                <button type="button" data-size-filter="S" class="size-chip py-2 text-xs font-semibold border border-borderwarm bg-alabaster hover:border-ink transition-colors">S</button>
+                <button type="button" data-size-filter="M" class="size-chip py-2 text-xs font-semibold border border-borderwarm bg-alabaster hover:border-ink transition-colors">M</button>
+                <button type="button" data-size-filter="L" class="size-chip py-2 text-xs font-semibold border border-borderwarm bg-alabaster hover:border-ink transition-colors">L</button>
+                <button type="button" data-size-filter="XL" class="size-chip py-2 text-xs font-semibold border border-borderwarm bg-alabaster hover:border-ink transition-colors">XL</button>
+              </div>
+            </div>
+
+            <!-- Toggles -->
+            <div class="space-y-2.5 border-t border-borderwarm pt-6 text-sm">
+              <h3 class="text-[11px] uppercase tracking-[0.2em] font-semibold text-ink mb-2">Highlights</h3>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input id="filter-new" type="checkbox" class="accent-ink" />
+                <span>New Arrivals Only</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input id="filter-sale" type="checkbox" class="accent-ink" />
+                <span>On Sale / Archive Pricing</span>
+              </label>
+            </div>
+
+            <button id="clear-filters" class="w-full border border-ink py-2.5 text-xs uppercase tracking-[0.18em] font-semibold hover:bg-ink hover:text-alabaster transition-colors">
+              Reset Filters
+            </button>
+          </div>
+        </aside>
+
+        <!-- Product Results Column -->
+        <div class="lg:col-span-9 space-y-6">
+          <!-- Toolbar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-borderwarm">
+            <div class="flex items-center gap-3 flex-wrap">
+              <p id="result-count" class="text-xs uppercase tracking-[0.18em] text-muted font-medium">Showing 9 pieces</p>
+              <div id="active-chips" class="flex items-center gap-1.5 flex-wrap"></div>
+            </div>
+
+            <div class="flex items-center gap-2.5 self-start sm:self-auto">
+              <label for="sort-select" class="text-[11px] uppercase tracking-[0.16em] text-muted">Sort:</label>
+              <select id="sort-select" class="bg-alabaster border border-borderwarm px-3 py-2 text-xs uppercase tracking-[0.12em] font-medium focus:outline-none focus:border-ink">
+                <option value="featured">Featured</option>
+                <option value="newest">Newest</option>
+                <option value="price-asc">Price: Low → High</option>
+                <option value="price-desc">Price: High → Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Grid -->
+          <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10"></div>
+
+          <!-- Empty State -->
+          <div id="shop-empty" class="hidden py-20 text-center bg-bone/50 border border-borderwarm">
+            <p class="font-display font-bold text-2xl mb-2">No matching pieces</p>
+            <p class="text-sm text-muted max-w-sm mx-auto mb-6">Try widening your price ceiling or clearing one of your active filters.</p>
+            <button id="empty-reset" class="bg-ink text-alabaster hover:bg-terracotta transition-colors px-6 py-3 text-xs uppercase tracking-[0.18em] font-semibold">Show All Pieces</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="pl-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(location.search);
+      const state = {
+        category: params.get('category') || 'all',
+        collection: params.get('collection') || 'all',
+        query: params.get('q') || '',
+        maxPrice: 250,
+        size: null,
+        onlyNew: false,
+        onlySale: false,
+        sort: 'featured',
+      };
+
+      const headingEl = document.getElementById('shop-heading');
+      const queryEl = document.getElementById('filter-query');
+      const priceEl = document.getElementById('filter-price');
+      const priceVal = document.getElementById('price-val');
+      const newEl = document.getElementById('filter-new');
+      const saleEl = document.getElementById('filter-sale');
+      const sortEl = document.getElementById('sort-select');
+      const gridEl = document.getElementById('shop-grid');
+      const emptyEl = document.getElementById('shop-empty');
+      const countEl = document.getElementById('result-count');
+      const mobileCountEl = document.getElementById('mobile-count');
+      const chipsEl = document.getElementById('active-chips');
+
+      if (state.query) queryEl.value = state.query;
+      const colRadio = document.querySelector(`input[name="collection"][value="${state.collection}"]`);
+      if (colRadio) colRadio.checked = true;
+
+      const CAT_TITLES = {
+        all: 'All pieces',
+        outerwear: 'Outerwear',
+        tops: 'Heavy tees',
+        knitwear: 'Fleece & knits',
+        bottoms: 'Trousers',
+      };
+
+      function syncTabs() {
+        document.querySelectorAll('.cat-tab').forEach((tab) => {
+          const active = tab.getAttribute('data-cat-tab') === state.category;
+          tab.className = active
+            ? 'cat-tab shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold bg-ink text-alabaster transition-colors'
+            : 'cat-tab shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold bg-alabaster border border-borderwarm hover:border-ink transition-colors';
+        });
+        headingEl.textContent = CAT_TITLES[state.category] || 'All pieces';
+      }
+
+      function renderChips() {
+        const chips = [];
+        if (state.category !== 'all') chips.push({ label: state.category, clear: () => (state.category = 'all') });
+        if (state.collection !== 'all') chips.push({ label: state.collection.replace('-', ' '), clear: () => { state.collection = 'all'; document.querySelector('input[name="collection"][value="all"]').checked = true; } });
+        if (state.size) chips.push({ label: `Size ${state.size}`, clear: () => (state.size = null) });
+        if (state.maxPrice < 250) chips.push({ label: `≤ $${state.maxPrice}`, clear: () => { state.maxPrice = 250; priceEl.value = 250; priceVal.textContent = '$250'; } });
+        if (state.onlyNew) chips.push({ label: 'New', clear: () => { state.onlyNew = false; newEl.checked = false; } });
+        if (state.onlySale) chips.push({ label: 'On Sale', clear: () => { state.onlySale = false; saleEl.checked = false; } });
+        if (state.query.trim()) chips.push({ label: `"${state.query.trim()}"`, clear: () => { state.query = ''; queryEl.value = ''; } });
+
+        chipsEl.innerHTML = chips.map((c, idx) => `
+          <button data-rm-chip="${idx}" class="inline-flex items-center gap-1.5 bg-bone border border-borderwarm px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] font-semibold hover:bg-ink hover:text-alabaster transition-colors">
+            ${c.label} <span>✕</span>
+          </button>
+        `).join('');
+
+        chipsEl.querySelectorAll('[data-rm-chip]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            chips[Number(btn.getAttribute('data-rm-chip'))].clear();
+            render();
+          });
+        });
+      }
+
+      function render() {
+        syncTabs();
+        document.querySelectorAll('.size-chip').forEach((chip) => {
+          const active = chip.getAttribute('data-size-filter') === state.size;
+          chip.className = active
+            ? 'size-chip py-2 text-xs font-semibold border border-ink bg-ink text-alabaster transition-colors'
+            : 'size-chip py-2 text-xs font-semibold border border-borderwarm bg-alabaster hover:border-ink transition-colors';
+        });
+
+        let list = window.PL_PRODUCTS.filter((p) => {
+          if (state.category !== 'all' && p.category !== state.category) return false;
+          if (state.collection !== 'all' && p.collection !== state.collection) return false;
+          if (p.price > state.maxPrice) return false;
+          if (state.size && !p.sizes.includes(state.size)) return false;
+          if (state.onlyNew && !p.isNew) return false;
+          if (state.onlySale && !p.compareAt) return false;
+          if (state.query.trim()) {
+            const q = state.query.trim().toLowerCase();
+            if (
+              !p.name.toLowerCase().includes(q) &&
+              !p.category.toLowerCase().includes(q) &&
+              !p.summary.toLowerCase().includes(q)
+            ) return false;
+          }
+          return true;
+        });
+
+        if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+        else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+        else if (state.sort === 'newest') list.sort((a, b) => Number(b.isNew) - Number(a.isNew));
+        else if (state.sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+        const label = `Showing ${list.length} ${list.length === 1 ? 'piece' : 'pieces'}`;
+        countEl.textContent = label;
+        mobileCountEl.textContent = `${list.length} items`;
+
+        renderChips();
+
+        if (list.length === 0) {
+          gridEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+        } else {
+          emptyEl.classList.add('hidden');
+          gridEl.innerHTML = list.map((p) => window.PLLayout.productCardHTML(p)).join('');
+          window.PLLayout.bindGlobalCardEvents(gridEl);
+          window.PLLayout.updateBadges();
+        }
+      }
+
+      function resetAll() {
+        state.category = 'all';
+        state.collection = 'all';
+        state.query = '';
+        state.maxPrice = 250;
+        state.size = null;
+        state.onlyNew = false;
+        state.onlySale = false;
+        state.sort = 'featured';
+        queryEl.value = '';
+        priceEl.value = 250;
+        priceVal.textContent = '$250';
+        newEl.checked = false;
+        saleEl.checked = false;
+        sortEl.value = 'featured';
+        document.querySelector('input[name="collection"][value="all"]').checked = true;
+        render();
+      }
+
+      document.querySelectorAll('.cat-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          state.category = tab.getAttribute('data-cat-tab');
+          render();
+        });
+      });
+
+      document.querySelectorAll('input[name="collection"]').forEach((r) => {
+        r.addEventListener('change', () => {
+          state.collection = r.value;
+          render();
+        });
+      });
+
+      queryEl.addEventListener('input', () => {
+        state.query = queryEl.value;
+        render();
+      });
+
+      priceEl.addEventListener('input', () => {
+        state.maxPrice = Number(priceEl.value);
+        priceVal.textContent = `$${state.maxPrice}`;
+        render();
+      });
+
+      document.querySelectorAll('.size-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const val = chip.getAttribute('data-size-filter');
+          state.size = state.size === val ? null : val;
+          render();
+        });
+      });
+
+      newEl.addEventListener('change', () => { state.onlyNew = newEl.checked; render(); });
+      saleEl.addEventListener('change', () => { state.onlySale = saleEl.checked; render(); });
+      sortEl.addEventListener('change', () => { state.sort = sortEl.value; render(); });
+      document.getElementById('clear-filters').addEventListener('click', resetAll);
+      document.getElementById('empty-reset').addEventListener('click', resetAll);
+
+      document.getElementById('toggle-mobile-filters')?.addEventListener('click', () => {
+        document.getElementById('filters-panel').classList.toggle('hidden');
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>

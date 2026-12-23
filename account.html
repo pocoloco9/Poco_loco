@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account & Saved Items — POCO LOCO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink antialiased">
+
+  <div id="pl-header"></div>
+
+  <main>
+    <section class="bg-bone border-b border-borderwarm py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-terracotta font-semibold mb-2">Member Space</p>
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl tracking-[-0.04em]">Your archive</h1>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button data-acct-tab="wishlist" class="acct-tab bg-ink text-alabaster px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold">Saved Items</button>
+          <button data-acct-tab="orders" class="acct-tab bg-alabaster border border-borderwarm hover:border-ink px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold">Order History</button>
+          <button data-acct-tab="profile" class="acct-tab bg-alabaster border border-borderwarm hover:border-ink px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold">Preferences</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <!-- Wishlist Tab -->
+      <div id="tab-wishlist">
+        <div id="acct-wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        <div id="acct-wishlist-empty" class="hidden py-20 text-center bg-bone/50 border border-borderwarm">
+          <h2 class="font-display font-bold text-2xl mb-2">Nothing saved yet</h2>
+          <p class="text-sm text-muted max-w-sm mx-auto mb-6">Click the heart icon on any garment while browsing to curate your personal edit.</p>
+          <a href="shop.html" class="inline-block bg-ink text-alabaster hover:bg-terracotta px-7 py-3.5 text-xs uppercase tracking-[0.18em] font-semibold">Browse Catalog</a>
+        </div>
+      </div>
+
+      <!-- Orders Tab -->
+      <div id="tab-orders" class="hidden space-y-5">
+        <div id="acct-orders-list" class="space-y-5"></div>
+      </div>
+
+      <!-- Profile Tab -->
+      <div id="tab-profile" class="hidden max-w-xl">
+        <div class="bg-bone/50 border border-borderwarm p-6 sm:p-8 space-y-5">
+          <h2 class="font-display font-bold text-2xl">Member Preferences</h2>
+          <p class="text-xs text-muted">Stored locally in your browser so there's no account signup wall.</p>
+          <form id="profile-form" class="space-y-4">
+            <div class="space-y-1.5">
+              <label class="text-[11px] uppercase tracking-[0.16em] font-semibold">Full Name</label>
+              <input name="name" placeholder="Your name" class="w-full bg-alabaster border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-[11px] uppercase tracking-[0.16em] font-semibold">Email</label>
+              <input name="email" type="email" placeholder="you@domain.com" class="w-full bg-alabaster border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label class="text-[11px] uppercase tracking-[0.16em] font-semibold">Preferred Size</label>
+                <select name="preferredSize" class="w-full bg-alabaster border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink">
+                  <option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+                </select>
+              </div>
+              <div class="space-y-1.5">
+                <label class="text-[11px] uppercase tracking-[0.16em] font-semibold">Home City</label>
+                <input name="city" placeholder="Mumbai / Madrid" class="w-full bg-alabaster border border-borderwarm px-4 py-3 text-sm focus:outline-none focus:border-ink" />
+              </div>
+            </div>
+            <button type="submit" class="bg-ink text-alabaster hover:bg-terracotta transition-colors px-7 py-3.5 text-xs uppercase tracking-[0.18em] font-semibold">
+              Save Preferences
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="pl-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      function switchTab(tab) {
+        document.querySelectorAll('.acct-tab').forEach((b) => {
+          const active = b.getAttribute('data-acct-tab') === tab;
+          b.className = active
+            ? 'acct-tab bg-ink text-alabaster px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold'
+            : 'acct-tab bg-alabaster border border-borderwarm hover:border-ink px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold';
+        });
+        ['wishlist', 'orders', 'profile'].forEach((t) => {
+          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        });
+      }
+
+      document.querySelectorAll('.acct-tab').forEach((b) => {
+        b.addEventListener('click', () => {
+          const t = b.getAttribute('data-acct-tab');
+          location.hash = t;
+          switchTab(t);
+        });
+      });
+
+      function renderWishlist() {
+        const ids = window.PLStore.getWishlist();
+        const products = ids.map((id) => window.PLStore.getProduct(id)).filter(Boolean);
+        const grid = document.getElementById('acct-wishlist-grid');
+        const empty = document.getElementById('acct-wishlist-empty');
+        if (products.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        grid.innerHTML = products.map((p) => window.PLLayout.productCardHTML(p)).join('');
+        window.PLLayout.bindGlobalCardEvents(grid);
+        window.PLLayout.updateBadges();
+      }
+
+      function renderOrders() {
+        const orders = window.PLStore.getOrders();
+        const el = document.getElementById('acct-orders-list');
+        if (orders.length === 0) {
+          el.innerHTML = `
+            <div class="py-20 text-center bg-bone/50 border border-borderwarm">
+              <h2 class="font-display font-bold text-2xl mb-2">No orders yet</h2>
+              <p class="text-sm text-muted max-w-sm mx-auto mb-6">Completed checkouts appear here automatically with full itemized receipts.</p>
+              <a href="shop.html" class="inline-block bg-ink text-alabaster hover:bg-terracotta px-7 py-3.5 text-xs uppercase tracking-[0.18em] font-semibold">Shop Drop 04</a>
+            </div>
+          `;
+          return;
+        }
+        el.innerHTML = orders.map((o) => `
+          <article class="bg-bone/50 border border-borderwarm p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-borderwarm">
+              <div>
+                <p class="font-display font-bold text-xl">${o.id}</p>
+                <p class="text-xs text-muted">${o.date} · ${o.payment}</p>
+              </div>
+              <div class="text-right">
+                <span class="inline-block bg-olive text-alabaster text-[10px] uppercase tracking-[0.18em] font-semibold px-2.5 py-1 mb-1">Confirmed</span>
+                <p class="font-display font-bold text-lg">${window.PLStore.formatMoneyExact(o.totals.total)}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${o.items.map((i) => `
+                <div class="flex items-center gap-3 bg-alabaster p-2.5 border border-borderwarm/70">
+                  <img src="${i.image}" alt="${i.name}" class="w-12 h-16 object-cover bg-bone shrink-0" />
+                  <div class="min-w-0">
+                    <p class="text-xs font-medium line-clamp-1">${i.name}</p>
+                    <p class="text-[11px] text-muted">${i.size} × ${i.qty} · ${window.PLStore.formatMoney(i.price * i.qty)}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // Profile form
+      const form = document.getElementById('profile-form');
+      const profile = window.PLStore.getProfile();
+      form.name.value = profile.name || '';
+      form.email.value = profile.email || '';
+      form.preferredSize.value = profile.preferredSize || 'M';
+      form.city.value = profile.city || '';
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        window.PLStore.saveProfile({
+          name: form.name.value.trim(),
+          email: form.email.value.trim(),
+          preferredSize: form.preferredSize.value,
+          city: form.city.value.trim(),
+        });
+      });
+
+      window.addEventListener('pl:wishlist-updated', renderWishlist);
+      window.addEventListener('pl:orders-updated', renderOrders);
+
+      renderWishlist();
+      renderOrders();
+
+      const hash = location.hash.replace('#', '');
+      if (['wishlist', 'orders', 'profile'].includes(hash)) switchTab(hash);
+    });
+  </script>
+</body>
+</html>

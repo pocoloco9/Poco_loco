@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — POCO LOCO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink antialiased">
+
+  <div id="pl-header"></div>
+
+  <main>
+    <!-- Breadcrumbs -->
+    <div class="border-b border-borderwarm bg-bone/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 text-xs text-muted flex items-center gap-2 flex-wrap">
+        <a href="index.html" class="hover:text-ink">Home</a>
+        <span>/</span>
+        <a href="shop.html" class="hover:text-ink">Shop</a>
+        <span>/</span>
+        <a id="crumb-cat" href="shop.html" class="capitalize hover:text-ink">Outerwear</a>
+        <span>/</span>
+        <span id="crumb-name" class="text-ink font-medium">Piece</span>
+      </div>
+    </div>
+
+    <!-- Product Detail Section -->
+    <section id="product-shell" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16"></section>
+
+    <!-- Reviews Section -->
+    <section class="border-t border-borderwarm bg-bone/40 py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-4 space-y-5">
+            <p class="text-[11px] uppercase tracking-[0.22em] text-terracotta font-semibold">Community Notes</p>
+            <h2 class="font-display font-bold text-3xl tracking-[-0.03em]">Customer reviews</h2>
+            <div class="flex items-baseline gap-3">
+              <span id="rev-avg" class="font-display font-extrabold text-5xl">4.9</span>
+              <span class="text-sm text-muted">out of 5 · <span id="rev-total">42</span> ratings</span>
+            </div>
+
+            <form id="review-form" class="pt-6 border-t border-borderwarm space-y-3.5">
+              <h3 class="text-xs uppercase tracking-[0.18em] font-semibold">Write a review</h3>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input name="author" required placeholder="Your name" class="bg-alabaster border border-borderwarm px-3 py-2.5 text-sm focus:outline-none focus:border-ink" />
+                <select name="size" class="bg-alabaster border border-borderwarm px-3 py-2.5 text-sm focus:outline-none focus:border-ink">
+                  <option value="XS">Size XS</option>
+                  <option value="S">Size S</option>
+                  <option value="M" selected>Size M</option>
+                  <option value="L">Size L</option>
+                  <option value="XL">Size XL</option>
+                </select>
+              </div>
+              <select name="rating" class="w-full bg-alabaster border border-borderwarm px-3 py-2.5 text-sm focus:outline-none focus:border-ink">
+                <option value="5">★★★★★ — 5 / 5 Loved it</option>
+                <option value="4">★★★★☆ — 4 / 5 Great fit</option>
+                <option value="3">★★★☆☆ — 3 / 5 Solid</option>
+              </select>
+              <input name="title" required placeholder="Headline" class="w-full bg-alabaster border border-borderwarm px-3 py-2.5 text-sm focus:outline-none focus:border-ink" />
+              <textarea name="body" required rows="3" placeholder="Share thoughts on weight, drape, or sizing..." class="w-full bg-alabaster border border-borderwarm px-3 py-2.5 text-sm focus:outline-none focus:border-ink"></textarea>
+              <button type="submit" class="w-full bg-ink text-alabaster hover:bg-terracotta transition-colors py-3 text-xs uppercase tracking-[0.18em] font-semibold">
+                Publish Review
+              </button>
+            </form>
+          </div>
+
+          <div id="reviews-list" class="lg:col-span-8 space-y-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="flex items-end justify-between mb-10">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-muted font-semibold mb-2">Complete the Look</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em]">Pair it with</h2>
+        </div>
+        <a href="shop.html" class="text-xs uppercase tracking-[0.18em] font-semibold border-b border-ink pb-1 hover:text-terracotta hover:border-terracotta">View All →</a>
+      </div>
+      <div id="related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- Size Guide Modal -->
+  <div id="size-guide-modal" class="hidden fixed inset-0 z-[80] bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-alabaster border border-borderwarm max-w-xl w-full p-6 sm:p-8 shadow-lift relative">
+      <button id="close-size-guide" aria-label="Close size guide" class="absolute top-5 right-5 text-muted hover:text-ink text-lg">✕</button>
+      <p class="text-[11px] uppercase tracking-[0.22em] text-terracotta font-semibold">Fit Guide</p>
+      <h3 class="font-display font-bold text-2xl mt-1">Garment Measurements</h3>
+      <p class="text-xs text-muted mt-1 mb-5">Measured flat across the garment. Boxy unisex drape — size down for a closer fit.</p>
+
+      <div class="inline-flex border border-borderwarm mb-4">
+        <button data-unit="in" class="unit-btn bg-ink text-alabaster px-4 py-1.5 text-xs uppercase tracking-[0.15em] font-semibold">Inches</button>
+        <button data-unit="cm" class="unit-btn bg-alabaster text-ink px-4 py-1.5 text-xs uppercase tracking-[0.15em] font-semibold">CM</button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="border-b-2 border-ink text-[11px] uppercase tracking-[0.14em] text-left">
+              <th class="py-2.5 pr-4">Size</th>
+              <th class="py-2.5 pr-4">Chest</th>
+              <th class="py-2.5 pr-4">Length</th>
+              <th class="py-2.5">Shoulder</th>
+            </tr>
+          </thead>
+          <tbody id="size-table-body" class="divide-y divide-borderwarm"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-[90] bg-ink/92 flex items-center justify-center p-4">
+    <button id="close-lightbox" aria-label="Close zoom" class="absolute top-6 right-6 text-alabaster/80 hover:text-alabaster text-2xl">✕</button>
+    <img id="lightbox-img" src="" alt="Zoomed garment" class="max-h-[88vh] max-w-[92vw] object-contain" />
+  </div>
+
+  <div id="pl-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id') || 'solaris-chore-jacket';
+      const product = window.PLStore.getProduct(id) || window.PL_PRODUCTS[0];
+
+      document.title = `${product.name} — POCO LOCO`;
+      document.getElementById('crumb-cat').textContent = product.category;
+      document.getElementById('crumb-cat').href = `shop.html?category=${product.category}`;
+      document.getElementById('crumb-name').textContent = product.name;
+
+      let selectedColor = product.colors[0];
+      let selectedSize = product.sizes.includes('M') ? 'M' : product.sizes[0];
+      let activeImg = product.images[0];
+      let qty = 1;
+
+      const shell = document.getElementById('product-shell');
+
+      function renderProduct() {
+        const wished = window.PLStore.isWishlisted(product.id);
+        shell.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+            <!-- Gallery -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="relative aspect-[3/4] sm:aspect-[4/4] bg-bone overflow-hidden group cursor-zoom-in" id="main-img-wrap">
+                <img id="main-product-img" src="${activeImg}" alt="${product.name}" style="filter: ${selectedColor.filter || 'none'}" class="w-full h-full object-cover object-top transition-all duration-500" />
+                ${product.badge ? `<span class="absolute top-4 left-4 bg-ink text-alabaster text-[10px] uppercase tracking-[0.2em] font-semibold px-3 py-1.5">${product.badge}</span>` : ''}
+                <span class="absolute bottom-4 right-4 bg-alabaster/90 backdrop-blur-sm px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Click to zoom</span>
+              </div>
+              <div class="grid grid-cols-4 gap-3">
+                ${product.images.map((src) => `
+                  <button type="button" data-thumb="${src}" class="aspect-[3/4] bg-bone overflow-hidden border-2 ${src === activeImg ? 'border-ink' : 'border-transparent hover:border-borderwarm'} transition-colors">
+                    <img src="${src}" alt="${product.name} thumbnail" style="filter: ${selectedColor.filter || 'none'}" class="w-full h-full object-cover object-top" />
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Info Panel -->
+            <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-24 self-start">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.2em] text-muted font-medium">
+                  <span>${product.collection.replace('-', ' ')} · ${product.category}</span>
+                  <span class="text-olive font-semibold">${product.stock <= 12 ? `Only ${product.stock} left` : 'In Stock'}</span>
+                </div>
+                <h1 class="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] mt-2">${product.name}</h1>
+
+                <div class="flex items-center gap-4 mt-3">
+                  <span class="font-display font-bold text-2xl">${window.PLStore.formatMoney(product.price)}</span>
+                  ${product.compareAt ? `<span class="text-base text-muted line-through">${window.PLStore.formatMoney(product.compareAt)}</span>` : ''}
+                  <span class="text-xs text-muted ml-auto">★ ${product.rating} (${product.reviewCount})</span>
+                </div>
+              </div>
+
+              <p class="text-sm sm:text-base text-espresso/85 leading-relaxed">${product.description}</p>
+
+              <!-- Color Swatches -->
+              <div class="space-y-2.5 pt-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="uppercase tracking-[0.18em] font-semibold">Colorway</span>
+                  <span class="text-muted">${selectedColor.name}</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  ${product.colors.map((c) => `
+                    <button type="button" data-color="${c.name}" title="${c.name}" class="swatch-btn w-8 h-8 rounded-full border border-ink/20 transition-all ${c.name === selectedColor.name ? 'is-active' : ''}" style="background-color:${c.hex}"></button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Size Selector -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="uppercase tracking-[0.18em] font-semibold">Select Size</span>
+                  <button type="button" id="open-size-guide" class="underline underline-offset-4 text-muted hover:text-terracotta transition-colors">Size Guide</button>
+                </div>
+                <div class="grid grid-cols-5 gap-2">
+                  ${product.sizes.map((sz) => `
+                    <button type="button" data-size="${sz}" class="py-3 text-xs font-semibold border transition-colors ${sz === selectedSize ? 'bg-ink text-alabaster border-ink' : 'bg-alabaster border-borderwarm hover:border-ink'}">${sz}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Qty + Add to Bag -->
+              <div class="space-y-3 pt-2">
+                <div class="flex gap-2.5">
+                  <div class="inline-flex items-center border border-borderwarm bg-alabaster shrink-0">
+                    <button type="button" id="qty-dec" class="w-11 h-12 hover:bg-bone text-lg">−</button>
+                    <span id="qty-val" class="w-8 text-center text-sm font-semibold">${qty}</span>
+                    <button type="button" id="qty-inc" class="w-11 h-12 hover:bg-bone text-lg">+</button>
+                  </div>
+                  <button type="button" id="add-bag-btn" class="flex-1 bg-ink text-alabaster hover:bg-terracotta transition-colors h-12 text-xs uppercase tracking-[0.2em] font-semibold">
+                    Add to Bag — ${window.PLStore.formatMoney(product.price * qty)}
+                  </button>
+                  <button type="button" data-wishlist-toggle="${product.id}" aria-label="Save item" class="w-12 h-12 border border-borderwarm hover:border-ink flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="${wished ? '#C84B31' : 'none'}" stroke="${wished ? '#C84B31' : 'currentColor'}" stroke-width="1.6" viewBox="0 0 24 24">
+                      <path stroke-linejoin="round" d="M12 20.4s-7-4.5-9.2-8.7C1.1 8.4 3 4.8 6.7 4.8c2 0 3.6 1 5.3 2.8 1.7-1.8 3.3-2.8 5.3-2.8 3.7 0 5.6 3.6 3.9 6.9C19 15.9 12 20.4 12 20.4z"/>
+                    </svg>
+                  </button>
+                </div>
+                <button type="button" id="buy-now-btn" class="w-full border border-ink text-ink hover:bg-ink hover:text-alabaster transition-colors h-12 text-xs uppercase tracking-[0.2em] font-semibold">
+                  Buy Now · Express Checkout
+                </button>
+              </div>
+
+              <!-- Accordions -->
+              <div class="border-t border-borderwarm divide-y divide-borderwarm pt-2">
+                ${[
+                  ['Fabric & Material', product.fabric],
+                  ['Fit & Sizing Notes', product.fit],
+                  ['Care Instructions', product.care],
+                  ['Shipping & Returns', 'Free worldwide standard shipping on orders over $120. 30-day complimentary returns and instant size exchanges.'],
+                ].map(([title, content], i) => `
+                  <div class="accordion-item ${i === 0 ? 'is-open' : ''} py-4">
+                    <button type="button" class="accordion-trigger w-full flex items-center justify-between text-xs uppercase tracking-[0.18em] font-semibold text-left">
+                      <span>${title}</span>
+                      <span class="accordion-icon text-lg leading-none font-light">+</span>
+                    </button>
+                    <div class="accordion-content">
+                      <div class="pt-3 text-sm text-muted leading-relaxed">${content}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Bind gallery
+        shell.querySelectorAll('[data-thumb]').forEach((b) => {
+          b.addEventListener('click', () => {
+            activeImg = b.getAttribute('data-thumb');
+            renderProduct();
+          });
+        });
+
+        shell.querySelector('#main-img-wrap')?.addEventListener('click', () => {
+          document.getElementById('lightbox-img').src = activeImg;
+          document.getElementById('lightbox-modal').classList.remove('hidden');
+        });
+
+        shell.querySelectorAll('[data-color]').forEach((b) => {
+          b.addEventListener('click', () => {
+            selectedColor = product.colors.find((c) => c.name === b.getAttribute('data-color'));
+            renderProduct();
+          });
+        });
+
+        shell.querySelectorAll('[data-size]').forEach((b) => {
+          b.addEventListener('click', () => {
+            selectedSize = b.getAttribute('data-size');
+            renderProduct();
+          });
+        });
+
+        shell.querySelector('#qty-dec')?.addEventListener('click', () => {
+          if (qty > 1) { qty--; renderProduct(); }
+        });
+        shell.querySelector('#qty-inc')?.addEventListener('click', () => {
+          if (qty < 10) { qty++; renderProduct(); }
+        });
+
+        shell.querySelector('#add-bag-btn')?.addEventListener('click', () => {
+          window.PLStore.addToCart(product.id, selectedSize, selectedColor.name, qty, true);
+        });
+        shell.querySelector('#buy-now-btn')?.addEventListener('click', () => {
+          window.PLStore.addToCart(product.id, selectedSize, selectedColor.name, qty, false);
+          location.href = 'checkout.html';
+        });
+
+        shell.querySelector('#open-size-guide')?.addEventListener('click', () => {
+          document.getElementById('size-guide-modal').classList.remove('hidden');
+        });
+
+        shell.querySelectorAll('.accordion-trigger').forEach((tr) => {
+          tr.addEventListener('click', () => {
+            tr.closest('.accordion-item').classList.toggle('is-open');
+          });
+        });
+
+        window.PLLayout.bindGlobalCardEvents(shell);
+        window.PLLayout.updateBadges();
+      }
+
+      renderProduct();
+
+      // Size guide modal
+      const MEASUREMENTS = {
+        in: [
+          ['XS', '21.5"', '26.0"', '19.5"'],
+          ['S', '22.5"', '27.0"', '20.5"'],
+          ['M', '23.5"', '28.0"', '21.5"'],
+          ['L', '24.8"', '29.0"', '22.5"'],
+          ['XL', '26.0"', '30.0"', '23.5"'],
+        ],
+        cm: [
+          ['XS', '55 cm', '66 cm', '50 cm'],
+          ['S', '57 cm', '69 cm', '52 cm'],
+          ['M', '60 cm', '71 cm', '55 cm'],
+          ['L', '63 cm', '74 cm', '57 cm'],
+          ['XL', '66 cm', '76 cm', '60 cm'],
+        ],
+      };
+
+      function renderSizeTable(unit = 'in') {
+        document.getElementById('size-table-body').innerHTML = MEASUREMENTS[unit]
+          .map((row) => `<tr>${row.map((c, idx) => `<td class="py-3 pr-4 ${idx === 0 ? 'font-semibold' : 'text-muted'}">${c}</td>`).join('')}</tr>`)
+          .join('');
+      }
+      renderSizeTable('in');
+
+      document.querySelectorAll('.unit-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.unit-btn').forEach((b) => b.className = 'unit-btn bg-alabaster text-ink px-4 py-1.5 text-xs uppercase tracking-[0.15em] font-semibold');
+          btn.className = 'unit-btn bg-ink text-alabaster px-4 py-1.5 text-xs uppercase tracking-[0.15em] font-semibold';
+          renderSizeTable(btn.getAttribute('data-unit'));
+        });
+      });
+
+      document.getElementById('close-size-guide').addEventListener('click', () => {
+        document.getElementById('size-guide-modal').classList.add('hidden');
+      });
+      document.getElementById('close-lightbox').addEventListener('click', () => {
+        document.getElementById('lightbox-modal').classList.add('hidden');
+      });
+      document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox-modal') e.target.classList.add('hidden');
+      });
+
+      // Reviews
+      function renderReviews() {
+        const list = window.PLStore.getReviews(product.id);
+        document.getElementById('rev-avg').textContent = product.rating.toFixed(1);
+        document.getElementById('rev-total').textContent = product.reviewCount + Math.max(0, list.length - 1);
+        const el = document.getElementById('reviews-list');
+        if (list.length === 0) {
+          el.innerHTML = `<div class="bg-alabaster border border-borderwarm p-8 text-sm text-muted">Be the first to share notes on the ${product.name}.</div>`;
+          return;
+        }
+        el.innerHTML = list.map((r) => `
+          <article class="bg-alabaster border border-borderwarm p-6">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="text-terracotta text-sm tracking-widest">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</p>
+                <h4 class="font-display font-bold text-lg mt-1">${r.title}</h4>
+              </div>
+              <span class="text-xs text-muted shrink-0">${r.date}</span>
+            </div>
+            <p class="text-sm text-espresso/85 leading-relaxed mt-3">${r.body}</p>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-muted mt-4 font-medium">${r.author} · Verified Buyer · Size ${r.size}</p>
+          </article>
+        `).join('');
+      }
+      renderReviews();
+
+      document.getElementById('review-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        window.PLStore.addReview(product.id, {
+          author: fd.get('author'),
+          size: fd.get('size'),
+          rating: Number(fd.get('rating')),
+          title: fd.get('title'),
+          body: fd.get('body'),
+          date: 'Just now',
+        });
+        e.target.reset();
+        renderReviews();
+      });
+
+      // Related Products
+      const related = window.PL_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
+      const relGrid = document.getElementById('related-grid');
+      relGrid.innerHTML = related.map((p) => window.PLLayout.productCardHTML(p)).join('');
+      window.PLLayout.bindGlobalCardEvents(relGrid);
+      window.PLLayout.updateBadges();
+    });
+  </script>
+</body>
+</html>

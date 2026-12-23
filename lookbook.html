@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lookbook — POCO LOCO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-alabaster text-ink antialiased">
+
+  <div id="pl-header"></div>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="bg-ink text-alabaster py-16 sm:py-24 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-terracotta font-semibold mb-3">Visual Archive · 2024–2026</p>
+          <h1 class="font-display font-extrabold text-4xl sm:text-6xl tracking-[-0.04em] leading-[0.96]">
+            The <span class="font-serif-italic font-normal text-terracotta">lookbook</span>
+          </h1>
+          <p class="text-alabaster/75 text-base sm:text-lg mt-5 leading-relaxed">
+            Warm plaster walls, crisp tailoring, and 35mm daylight studies from Madrid, Lisbon, Mumbai, and Tokyo. Click any frame to shop the exact pieces worn.
+          </p>
+        </div>
+
+        <!-- Collection Filter Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-10">
+          <button data-lb-filter="all" class="lb-tab shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold bg-terracotta text-alabaster transition-colors">All Campaigns</button>
+          <button data-lb-filter="solaris" class="lb-tab shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold bg-white/10 text-alabaster hover:bg-white/20 transition-colors">Drop 04 · Solaris Club</button>
+          <button data-lb-filter="concrete-bloom" class="lb-tab shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold bg-white/10 text-alabaster hover:bg-white/20 transition-colors">Drop 03 · Concrete Bloom</button>
+          <button data-lb-filter="archive" class="lb-tab shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold bg-white/10 text-alabaster hover:bg-white/20 transition-colors">Studio Archive</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Masonry Grid -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div id="lookbook-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8"></div>
+    </section>
+  </main>
+
+  <!-- Shop This Look Modal -->
+  <div id="look-modal" class="hidden fixed inset-0 z-[80] bg-ink/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-alabaster border border-borderwarm max-w-4xl w-full max-h-[90vh] overflow-y-auto grid grid-cols-1 md:grid-cols-12 shadow-lift relative">
+      <button id="close-look-modal" aria-label="Close look modal" class="absolute top-4 right-4 z-10 w-9 h-9 bg-alabaster/90 rounded-full flex items-center justify-center text-ink hover:text-terracotta shadow-sm">✕</button>
+      <div class="md:col-span-6 bg-bone">
+        <img id="look-modal-img" src="" alt="" class="w-full h-full max-h-[75vh] object-cover object-top" />
+      </div>
+      <div class="md:col-span-6 p-6 sm:p-8 flex flex-col">
+        <p id="look-modal-season" class="text-[11px] uppercase tracking-[0.22em] text-terracotta font-semibold"></p>
+        <h3 id="look-modal-title" class="font-display font-bold text-3xl tracking-[-0.03em] mt-1"></h3>
+        <p id="look-modal-caption" class="text-sm text-muted leading-relaxed mt-3 pb-5 border-b border-borderwarm"></p>
+
+        <h4 class="text-[11px] uppercase tracking-[0.2em] font-semibold mt-5 mb-3">Pieces in this frame</h4>
+        <div id="look-modal-products" class="space-y-3.5 flex-1"></div>
+
+        <button id="look-add-all" class="mt-6 w-full bg-ink text-alabaster hover:bg-terracotta transition-colors py-3.5 text-xs uppercase tracking-[0.2em] font-semibold">
+          Add Full Look to Bag →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pl-footer"></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('lookbook-grid');
+      const modal = document.getElementById('look-modal');
+      let currentLook = null;
+
+      function renderLooks(filter = 'all') {
+        const items = window.PL_LOOKBOOK.filter((l) => filter === 'all' || l.collection === filter);
+        grid.innerHTML = items.map((l) => `
+          <article data-open-look="${l.id}" class="${l.span} group cursor-pointer flex flex-col reveal is-visible">
+            <div class="relative ${l.aspect} bg-bone overflow-hidden">
+              <img src="${l.image}" alt="${l.title}" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+              <span class="absolute top-4 left-4 bg-alabaster/90 backdrop-blur-sm px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] font-semibold">Look ${l.number}</span>
+              <span class="absolute bottom-4 right-4 bg-ink/85 text-alabaster px-3.5 py-2 text-[10px] uppercase tracking-[0.18em] font-semibold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all">
+                Shop This Look →
+              </span>
+            </div>
+            <div class="pt-3.5 flex items-baseline justify-between gap-4">
+              <div>
+                <h2 class="font-display font-bold text-xl group-hover:text-terracotta transition-colors">${l.title}</h2>
+                <p class="text-xs text-muted mt-0.5">${l.seasonLabel} · ${l.location}</p>
+              </div>
+              <span class="text-[11px] uppercase tracking-[0.16em] text-muted shrink-0">${l.productIds.length} pieces</span>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('[data-open-look]').forEach((card) => {
+          card.addEventListener('click', () => openLook(card.getAttribute('data-open-look')));
+        });
+      }
+
+      function openLook(lookId) {
+        currentLook = window.PL_LOOKBOOK.find((l) => l.id === lookId);
+        if (!currentLook) return;
+        document.getElementById('look-modal-img').src = currentLook.image;
+        document.getElementById('look-modal-season').textContent = `${currentLook.seasonLabel} · ${currentLook.location}`;
+        document.getElementById('look-modal-title').textContent = `Look ${currentLook.number} — ${currentLook.title}`;
+        document.getElementById('look-modal-caption').textContent = currentLook.caption;
+
+        const prods = currentLook.productIds.map((pid) => window.PLStore.getProduct(pid)).filter(Boolean);
+        document.getElementById('look-modal-products').innerHTML = prods.map((p) => `
+          <div class="flex items-center gap-3.5 p-2.5 bg-bone/60 border border-borderwarm/70">
+            <a href="product.html?id=${p.id}" class="w-16 h-20 bg-bone shrink-0 overflow-hidden">
+              <img src="${p.images[0]}" alt="${p.name}" class="w-full h-full object-cover object-top" />
+            </a>
+            <div class="flex-1 min-w-0">
+              <a href="product.html?id=${p.id}" class="text-sm font-medium hover:text-terracotta line-clamp-1">${p.name}</a>
+              <p class="text-xs text-muted">${window.PLStore.formatMoney(p.price)}</p>
+            </div>
+            <button type="button" data-look-add="${p.id}" class="bg-alabaster border border-ink px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] font-semibold hover:bg-ink hover:text-alabaster transition-colors">Add +</button>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('[data-look-add]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            window.PLStore.addToCart(btn.getAttribute('data-look-add'), 'M', null, 1, true);
+            modal.classList.add('hidden');
+          });
+        });
+
+        modal.classList.remove('hidden');
+      }
+
+      document.getElementById('look-add-all').addEventListener('click', () => {
+        if (!currentLook) return;
+        currentLook.productIds.forEach((pid, idx) => {
+          window.PLStore.addToCart(pid, 'M', null, 1, idx === currentLook.productIds.length - 1);
+        });
+        modal.classList.add('hidden');
+      });
+
+      document.getElementById('close-look-modal').addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.lb-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.lb-tab').forEach((b) => {
+            b.className = 'lb-tab shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold bg-white/10 text-alabaster hover:bg-white/20 transition-colors';
+          });
+          btn.className = 'lb-tab shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold bg-terracotta text-alabaster transition-colors';
+          renderLooks(btn.getAttribute('data-lb-filter'));
+        });
+      });
+
+      renderLooks('all');
+    });
+  </script>
+</body>
+</html>
